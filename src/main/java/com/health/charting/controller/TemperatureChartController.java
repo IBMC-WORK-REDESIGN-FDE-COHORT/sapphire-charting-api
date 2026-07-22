@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.micrometer.core.annotation.Timed;
+import io.opentelemetry.instrumentation.annotations.WithSpan;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -52,6 +53,7 @@ public class TemperatureChartController {
      */
     @GetMapping("/body-temperature")
     @Operation(summary = "Get body temperature chart data (aggregates by granularity)")
+    @io.opentelemetry.instrumentation.annotations.WithSpan("charting.temperature.query")
     @Timed(value = "charting.temperature.query", description = "Body temperature chart query duration")
     public ResponseEntity<TemperatureChartResponse> getTemperatureChart(
             @AuthenticationPrincipal Jwt jwt,
@@ -80,3 +82,4 @@ public class TemperatureChartController {
 }
 
 // Made with Bob
+
